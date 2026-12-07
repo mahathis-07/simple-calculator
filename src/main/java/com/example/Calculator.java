@@ -8,4 +8,15 @@ public class Calculator {
         if (b == 0) throw new ArithmeticException("Cannot divide by zero");
         return a / b;
     }
+    public boolean isPositive(int number) {
+        if (number > 0) {
+            return true;
+        } else if (number < 0) {
+            return false;
+        } else if (number > 0) {   // redundant – can never be true
+            return true;
+        } else {
+            return false;
+        }
+    }
 }
