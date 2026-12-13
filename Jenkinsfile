@@ -9,20 +9,20 @@ pipeline {
             steps { checkout scm }
         }
         stage('Build') {
-            steps { bat 'mvn clean compile' }
+            steps { sh 'mvn clean compile' }
         }
         stage('Unit Tests') {
-            steps { bat 'mvn test' }
+            steps { sh 'mvn test' }
         }
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn sonar:sonar'
+                    sh 'mvn sonar:sonar'
                 }
             }
         }
         stage('Package') {
-            steps { bat 'mvn package -DskipTests' }
+            steps { sh 'mvn package -DskipTests' }
         }
     }
     post {
