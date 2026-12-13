@@ -24,11 +24,13 @@ pipeline {
             steps { sh 'mvn package -DskipTests' }
         }
         stage('Docker Build') {
-            steps { sh 'docker build -t simple-calculator:%BUILD_NUMBER% -t simple-calculator:latest .' }
+            steps { sh 'docker build -t simple-calculator:${BUILD_NUMBER} -t simple-calculator:latest .'}
         }
         stage('Docker Run') {
-            steps { sh 'docker run --rm simple-calculator:latest' }
-        }
+    steps {
+        sh 'docker run --rm simple-calculator:latest'
+    }
+}
     }
     post {
         always {
